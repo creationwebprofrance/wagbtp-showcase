@@ -90,9 +90,9 @@ export function SiteFooter() {
       </div>
 
       <div className="border-t border-anthracite-foreground/10">
-        <div className="mx-auto max-w-7xl px-4 py-5 text-xs text-anthracite-foreground/50 sm:px-6 lg:px-10">
-          © {new Date().getFullYear()} WAG Construction — Tous corps d'état · Paris ·
-          France & Guadeloupe
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-5 text-xs text-anthracite-foreground/50 sm:px-6 lg:px-10">
+          <span>Tous corps d'état · Paris · France & Guadeloupe</span>
+          <a href="https://creationweb.online/" target="_blank" rel="noopener" className="hover:text-gold">Agence Création Web</a>
         </div>
       </div>
     </footer>
