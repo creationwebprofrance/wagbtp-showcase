@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { Lock, Mail, MapPin, Phone } from "lucide-react";
 
 import { LogoWagBtp } from "@/components/logo-wagbtp";
 import { company } from "@/lib/site-data";
@@ -92,7 +92,18 @@ export function SiteFooter() {
       <div className="border-t border-anthracite-foreground/10">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-5 text-xs text-anthracite-foreground/50 sm:px-6 lg:px-10">
           <span>Tous corps d'état · Paris · France & Guadeloupe</span>
-          <a href="https://creationweb.online/" target="_blank" rel="noopener" className="hover:text-gold">Agence Création Web</a>
+          <div className="flex items-center gap-4">
+            <a href="https://creationweb.online/" target="_blank" rel="noopener" className="hover:text-gold">Agence Création Web</a>
+            <Link
+              to="/modifier-photos"
+              rel="nofollow"
+              aria-label="CRM : modifier les photos du site"
+              className="inline-flex min-h-9 items-center gap-1.5 rounded-md border border-anthracite-foreground/25 px-3 font-semibold text-anthracite-foreground/80 transition-colors hover:border-gold hover:text-gold"
+            >
+              <Lock className="size-3.5" aria-hidden="true" />
+              CRM
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

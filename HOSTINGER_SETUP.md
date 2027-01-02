@@ -125,7 +125,7 @@ touch ~/domains/wagbtp.fr/hbuilds/current/nodejs/tmp/restart.txt
 
 ## Modifier les photos du site
 
-La page cachée `/modifier-photos` demande un mot de passe, puis renvoie vers l'accueil
+Le bouton « CRM » du pied de page ouvre `/modifier-photos`, qui demande un mot de passe, puis renvoie vers l'accueil
 en mode édition : un clic sur une image du site suffit pour la remplacer.
 
 1. Choisir un mot de passe long et unique.

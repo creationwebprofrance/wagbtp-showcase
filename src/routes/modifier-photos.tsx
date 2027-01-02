@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { chargerPhotos, ouvrirEdition } from "@/lib/site-images.functions";
 
-// Page volontairement absente du menu et du sitemap.
+// Accessible par le bouton « CRM » du pied de page ; absente du menu et du sitemap.
 export const Route = createFileRoute("/modifier-photos")({
   head: () => ({
     meta: [
