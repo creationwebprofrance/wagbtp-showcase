@@ -53,16 +53,19 @@ export const pavillonThiais = {
   resume: "Rénovation d'un pavillon à Thiais, des espaces intérieurs jusqu'à la façade.",
   galerie: [
     {
+      slot: "thiais-cuisine",
       image: pavillonThiaisCuisineRenoveeAsset,
       alt: "Cuisine rénovée lumineuse et épurée avec îlot central dans le pavillon de Thiais",
       legende: "Cuisine et îlot central",
     },
     {
+      slot: "thiais-escalier",
       image: pavillonThiaisEscalierAsset,
       alt: "Escalier courbe rénové dans le pavillon de Thiais",
       legende: "Escalier intérieur",
     },
     {
+      slot: "thiais-cloture",
       image: clotureAsset,
       alt: "Façade et clôture rénovées en enduit blanc cassé",
       legende: "Façade et clôture rénovées",
@@ -78,16 +81,19 @@ export const appartementHaussmannien = {
   apres: haussmannienDaruApresAsset,
   galerie: [
     {
+      slot: "daru-parquet-couloir",
       image: daruParquetCouloirAsset,
       alt: "Couloir rénové avec parquet en point de Hongrie rue Daru",
       legende: "Parquet en point de Hongrie",
     },
     {
+      slot: "daru-couloir",
       image: daruCouloirRenoveAsset,
       alt: "Couloir haussmannien rénové avec moulures rue Daru",
       legende: "Moulures et finitions",
     },
     {
+      slot: "daru-chantier",
       image: daruChantierAsset,
       alt: "Compagnon WAG Construction reprenant le parquet en point de Hongrie rue Daru",
       legende: "Reprise du parquet en cours",
@@ -99,16 +105,19 @@ export const maisonsIndividuelles = {
   titre: "Maisons individuelles",
   galerie: [
     {
+      slot: "maisons-terrasse",
       image: maisonTerrasseAsset,
       alt: "Maison individuelle blanche à toiture bleue, terrasse couverte en bois et volets en bois",
       legende: "Terrasse couverte et volets bois",
     },
     {
+      slot: "maisons-piscine",
       image: maisonsPiscineAsset,
       alt: "Maisons individuelles autour d'une piscine entourée de pierre naturelle",
       legende: "Piscine et abords en pierre",
     },
     {
+      slot: "maisons-jardin",
       image: maisonsJardinAsset,
       alt: "Deux maisons individuelles à toiture bleue, allées en pierre et jardin planté",
       legende: "Allées et jardin paysager",
@@ -122,21 +131,25 @@ export const constructionSoignolles = {
     "Construction de logements, du gros œuvre à la livraison : maçonnerie, charpente, couverture, menuiseries et façades.",
   galerie: [
     {
+      slot: "soignolles-gros-oeuvre",
       image: soignollesGrosOeuvreAsset,
       alt: "Maçonnerie et pose de la charpente du chantier de Soignolles",
       legende: "Gros œuvre et charpente",
     },
     {
+      slot: "soignolles-charpente",
       image: soignollesCharpenteAsset,
       alt: "Charpente en cours de pose sur le chantier de Soignolles",
       legende: "Pose de la charpente",
     },
     {
+      slot: "soignolles-couverture",
       image: soignollesCouvertureAsset,
       alt: "Couverture et menuiseries en cours sur le chantier de Soignolles",
       legende: "Couverture et menuiseries",
     },
     {
+      slot: "soignolles-facades",
       image: soignollesApresAsset,
       alt: "Logements de Soignolles après réalisation des façades",
       legende: "Façades après travaux",
@@ -150,26 +163,31 @@ export const renovationLocalProfessionnel = {
     "Remise en état complète des espaces intérieurs : supports, peintures, sols carrelés, éclairage et accès sur cour.",
   galerie: [
     {
+      slot: "local-pro-pierre",
       image: localProPiecePierreAsset,
       alt: "Pièce rénovée avec mur en pierre apparent dans un local professionnel",
       legende: "Pierre apparente et finitions",
     },
     {
+      slot: "local-pro-couloir",
       image: localProCouloirAsset,
       alt: "Circulation rénovée et éclairée dans un local professionnel",
       legende: "Circulations intérieures",
     },
     {
+      slot: "local-pro-plateau",
       image: localProPlateauCarreleAsset,
       alt: "Plateau professionnel rénové avec sol carrelé et éclairage",
       legende: "Plateau principal",
     },
     {
+      slot: "local-pro-salle",
       image: localProSalleCarreleeAsset,
       alt: "Salle annexe rénovée dans un local professionnel",
       legende: "Salle annexe",
     },
     {
+      slot: "local-pro-reserve",
       image: localProReserveAsset,
       alt: "Réserve carrelée remise en état dans un local professionnel",
       legende: "Réserve",
@@ -228,18 +246,21 @@ export const methode = [
 
 export const realisationsPhares = [
   {
+    slot: "exemple-marche-public",
     image: gendarmerieApresSurvilliersAsset,
     alt: "Entrée de la gendarmerie nationale de Survilliers après travaux, drapeau français et façade marquée Gendarmerie nationale",
     cible: "Marché public",
     projet: "Gendarmerie nationale : antenne de télécommunications, gros œuvre, ravalement",
   },
   {
+    slot: "exemple-entreprise",
     image: airFranceCargoAsset,
     alt: "Parking d'Air France-Cargo après installation des bornes de recharge électrique",
     cible: "Entreprise",
     projet: "Air France-Cargo : parking, installation de bornes de recharge électrique",
   },
   {
+    slot: "exemple-particulier",
     image: clotureAsset,
     alt: "Pavillon livré, façade et clôture rénovées",
     cible: "Particulier",
@@ -380,21 +401,25 @@ export const gendarmerieSurvilliers = {
   ],
   galerie: [
     {
+      slot: "gendarmerie-gros-oeuvre",
       image: gendarmerieGrosOeuvreAsset,
       alt: "Gros œuvre de la gendarmerie de Survilliers en cours d'élévation",
       legende: "Élévation du gros œuvre et réservations des ouvertures.",
     },
     {
+      slot: "gendarmerie-interieur",
       image: gendarmerieInterieurAsset,
       alt: "Couloir des cellules de garde à vue avec portes blindées",
       legende: "Cellules de garde à vue : portes blindées et verrouillage.",
     },
     {
+      slot: "gendarmerie-entree",
       image: gendarmerieEntreeAsset,
       alt: "Entrée de la gendarmerie nationale de Survilliers terminée",
       legende: "Façade d'accueil, serrurerie et signalétique posées.",
     },
     {
+      slot: "gendarmerie-vrd",
       image: gendarmerieVrdAsset,
       alt: "Voiries et abords de la gendarmerie de Survilliers livrés",
       legende: "Abords livrés : enrobés, bordures, marquage et espaces verts.",

@@ -123,9 +123,32 @@ touch ~/domains/wagbtp.fr/hbuilds/current/nodejs/tmp/restart.txt
 | `MAIL_FROM_NAME` | `WAG BTP` | Non (défaut : WAG BTP) | Nom de l'expéditeur |
 | `MAIL_FROM_EMAIL` | `contact@wagconstruction.fr` | Non (défaut : contact@wagconstruction.fr) | Adresse d'expédition |
 
+## Modifier les photos du site
+
+La page cachée `/modifier-photos` demande un mot de passe, puis renvoie vers l'accueil
+en mode édition : un clic sur une image du site suffit pour la remplacer.
+
+1. Choisir un mot de passe long et unique.
+2. L'ajouter dans `~/domains/wagbtp.fr/.env` (ou dans **Environment variables** de hPanel) :
+
+```
+ADMIN_PASSWORD="votre-mot-de-passe"
+```
+
+Les photos sont enregistrées dans `~/domains/wagbtp.fr/photos-site`, hors de
+`hbuilds/current` : elles restent en place après chaque déploiement. Les photos remplacées
+ne sont pas supprimées de ce dossier. La variable facultative `PHOTOS_DIR` permet d'en
+choisir un autre.
+
+Changer le mot de passe déconnecte toutes les sessions ouvertes.
+
+Dans le code, toute nouvelle image du site doit utiliser `<SiteImage slot="…">` avec un
+`slot` unique pour être modifiable. Ne pas renommer un `slot` existant : la photo qui lui
+est associée ne s'afficherait plus.
+
 ## Sécurité
 
-- Ne jamais écrire `RESEND_API_KEY` dans le code source
+- Ne jamais écrire `RESEND_API_KEY` ni `ADMIN_PASSWORD` dans le code source
 - Ne jamais committer un fichier `.env` contenant la vraie clé
 - Le fichier persistant doit rester hors de GitHub et être protégé avec `chmod 600`
 - Hostinger stocke les variables hPanel chiffrées côté serveur

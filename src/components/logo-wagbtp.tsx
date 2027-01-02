@@ -1,9 +1,11 @@
+import { SiteImage } from "@/components/site-image";
 import logo from "@/assets/logo-wag-construction.png";
 
 /** Logo officiel WAG Construction (image d'origine, sans fond ajouté). */
 export function LogoWagBtp({ onDark = false }: { onDark?: boolean }) {
   return (
-    <img
+    <SiteImage
+      slot="logo"
       src={logo}
       alt="WAG Construction"
       width={1579}

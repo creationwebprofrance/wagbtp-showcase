@@ -13,7 +13,10 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { MobileActionBar, SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
+import { PhotoEditor } from "@/components/photo-editor";
+import { PhotosProvider } from "@/components/site-image";
 import { Toaster } from "@/components/ui/sonner";
+import { chargerPhotos } from "@/lib/site-images.functions";
 
 function NotFoundComponent() {
   return (
@@ -90,6 +93,9 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  // Photos remplacées depuis /modifier-photos ; rechargées seulement après une modification.
+  loader: () => chargerPhotos(),
+  staleTime: Infinity,
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -154,20 +160,23 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const photos = Route.useLoaderData();
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="flex min-h-screen flex-col pb-[5.5rem] md:pb-0">
-        <SiteHeader />
-        <main className="flex-1">
-          {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-          <Outlet />
-        </main>
-        <SiteFooter />
-      </div>
-      <MobileActionBar />
+      <PhotosProvider value={photos}>
+        <div className="flex min-h-screen flex-col pb-[5.5rem] md:pb-0">
+          <SiteHeader />
+          <main className="flex-1">
+            {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+            <Outlet />
+          </main>
+          <SiteFooter />
+        </div>
+        <MobileActionBar />
+        {photos.edition && <PhotoEditor />}
+      </PhotosProvider>
       <Toaster />
-
     </QueryClientProvider>
   );
 }

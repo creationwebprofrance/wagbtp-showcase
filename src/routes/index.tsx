@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Award, Building2, Handshake, HardHat, Leaf, ShieldCheck } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { SiteImage } from "@/components/site-image";
 import { CtaBand, SectionHeading } from "@/components/site-sections";
 import { Villa3D } from "@/components/villa-3d";
 import { chiffres, company, img, methode } from "@/lib/site-data";
@@ -67,7 +68,8 @@ function Accueil() {
 
         </div>
 
-        <img
+        <SiteImage
+          slot="accueil-hero"
           src={img.hero}
           alt="Villa contemporaine blanche avec terrasse en bois et piscine réalisée par WAG Construction"
           width={1600}

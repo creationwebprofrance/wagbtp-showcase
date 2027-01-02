@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 import heroDaru from "@/assets/particuliers-hero-daru.jpg";
 import { Button } from "@/components/ui/button";
+import { SiteImage } from "@/components/site-image";
 import { BeforeAfter, CtaBand, PhotoPlaceholder, SectionHeading } from "@/components/site-sections";
 import {
   appartementHaussmannien,
@@ -56,7 +57,7 @@ function ProjetCard({
       <p className="mt-3 leading-relaxed text-muted-foreground">{projet.texte}</p>
       {projet.avantApres && (
         <div className="mt-6 overflow-hidden border border-border">
-          <BeforeAfter avant={projet.avantApres.avant} apres={projet.avantApres.apres} titre={projet.titre} />
+          <BeforeAfter slot={`particuliers-${projet.slug}`} avant={projet.avantApres.avant} apres={projet.avantApres.apres} titre={projet.titre} />
         </div>
       )}
       <p className="mt-7 font-display text-[0.7rem] font-bold uppercase tracking-[0.18em] text-primary">
@@ -107,7 +108,7 @@ function Particuliers() {
           </div>
 
           <figure className="relative">
-            <img src={heroDaru} alt="Appartement haussmannien rénové rue Daru, parquet en point de Hongrie et moulures" width={960} height={1280} className="aspect-4/5 w-full object-cover" />
+            <SiteImage slot="particuliers-hero" src={heroDaru} alt="Appartement haussmannien rénové rue Daru, parquet en point de Hongrie et moulures" width={960} height={1280} className="aspect-4/5 w-full object-cover" />
             <figcaption className="absolute -bottom-4 left-0 bg-gold px-5 py-3 sm:-left-6">
               <span className="block font-display text-lg font-extrabold text-gold-foreground">
                 Tous corps d'état
@@ -151,7 +152,8 @@ function Particuliers() {
                 key={photo.image}
                 className={`relative overflow-hidden bg-muted ${index === 0 ? "sm:col-span-2 lg:col-span-1" : ""}`}
               >
-                <img
+                <SiteImage
+                  slot={photo.slot}
                   src={photo.image}
                   alt={photo.alt}
                   width={1024}
@@ -182,7 +184,8 @@ function Particuliers() {
                 key={photo.image}
                 className={`relative overflow-hidden bg-muted ${index === 3 ? "sm:col-span-2 lg:col-span-2" : ""}`}
               >
-                <img
+                <SiteImage
+                  slot={photo.slot}
                   src={photo.image}
                   alt={photo.alt}
                   width={index === 3 ? 1600 : 900}
@@ -215,7 +218,8 @@ function Particuliers() {
                   ""
                 }`}
               >
-                <img
+                <SiteImage
+                  slot={photo.slot}
                   src={photo.image}
                   alt={photo.alt}
                   width={index === 0 ? 1400 : 900}
@@ -243,6 +247,7 @@ function Particuliers() {
         />
         <div className="overflow-hidden border border-border bg-card">
           <BeforeAfter
+            slot="haussmannien-daru"
             avant={appartementHaussmannien.avant}
             apres={appartementHaussmannien.apres}
             titre={appartementHaussmannien.titre}
@@ -251,7 +256,8 @@ function Particuliers() {
         <div className="grid gap-4 sm:grid-cols-3 lg:col-start-2">
           {appartementHaussmannien.galerie.map((photo) => (
             <figure key={photo.image} className="relative overflow-hidden bg-muted">
-              <img
+              <SiteImage
+                slot={photo.slot}
                 src={photo.image}
                 alt={photo.alt}
                 width={900}

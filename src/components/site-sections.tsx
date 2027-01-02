@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ChevronsLeftRight, ImageIcon } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 
+import { SiteImage } from "@/components/site-image";
 import { Button } from "@/components/ui/button";
 import { company, realisationsPhares } from "@/lib/site-data";
 
@@ -43,7 +44,8 @@ export function RealisationsExemples() {
             key={r.projet}
             className={`bg-card ${i > 0 ? "border-t border-border md:border-l md:border-t-0" : ""}`}
           >
-            <img
+            <SiteImage
+              slot={r.slot}
               src={r.image}
               alt={r.alt}
               width={1200}
@@ -102,10 +104,13 @@ export function SectionHeading({
 
 /** Comparateur avant / après : poignée déplaçable à la souris, au doigt ou au clavier. */
 export function BeforeAfter({
+  slot,
   avant,
   apres,
   titre,
 }: {
+  /** Préfixe des deux emplacements remplaçables : `<slot>-avant` et `<slot>-apres`. */
+  slot: string;
   avant?: string | undefined;
   apres: string;
   titre: string;
@@ -145,7 +150,8 @@ export function BeforeAfter({
         <figcaption className="bg-primary px-3 py-2 text-center font-display text-[0.7rem] font-bold uppercase tracking-[0.18em] text-primary-foreground">
           Réalisation
         </figcaption>
-        <img
+        <SiteImage
+          slot={`${slot}-apres`}
           src={apres}
           alt={`${titre} après travaux`}
           width={1200}
@@ -176,7 +182,9 @@ export function BeforeAfter({
         }}
         className="relative aspect-4/3 w-full touch-none select-none overflow-hidden bg-muted"
       >
-        <img
+        <SiteImage
+          slot={`${slot}-apres`}
+          cote="droite"
           src={apres}
           alt={`${titre} après travaux`}
           width={1200}
@@ -185,7 +193,9 @@ export function BeforeAfter({
           draggable={false}
           className="absolute inset-0 size-full object-cover"
         />
-        <img
+        <SiteImage
+          slot={`${slot}-avant`}
+          cote="gauche"
           src={avant}
           alt={`${titre} avant travaux`}
           width={1200}

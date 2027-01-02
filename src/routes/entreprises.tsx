@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, Plus } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { SiteImage } from "@/components/site-image";
 import { BeforeAfter, CtaBand, SectionHeading } from "@/components/site-sections";
 import {
   engagementsPro,
@@ -89,7 +90,8 @@ function Entreprises() {
             </Button>
           </div>
         </div>
-        <img
+        <SiteImage
+          slot="entreprises-hero"
           src={img.entreprisesHero}
           alt="Façade sur cour et accès d'un local professionnel rénové par WAG Construction"
           width={1200}
@@ -155,6 +157,7 @@ function Entreprises() {
           />
           <div className="border border-border bg-card">
             <BeforeAfter
+              slot="cantine-montmirail"
               avant={img.cantineMontmirailAvant}
               apres={img.cantineMontmirailApres}
               titre="Rénovation de la cantine de Montmirail"
@@ -168,6 +171,7 @@ function Entreprises() {
         <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-16 sm:px-6 sm:py-24 lg:grid-cols-[1.28fr_0.72fr] lg:gap-16 lg:px-10">
           <div className="border border-border bg-card">
             <BeforeAfter
+              slot="gendarmerie-survilliers"
               avant={img.gendarmerieAvant}
               apres={img.gendarmerieApres}
               titre={gendarmerieSurvilliers.titre}
@@ -213,7 +217,8 @@ function Entreprises() {
               <div className="grid gap-6 sm:grid-cols-2">
                 {gendarmerieSurvilliers.galerie.map((g) => (
                   <figure key={g.image}>
-                    <img
+                    <SiteImage
+                      slot={g.slot}
                       src={g.image}
                       alt={g.alt}
                       width={1200}
@@ -246,7 +251,8 @@ function Entreprises() {
                 key={photo.image}
                 className={`relative overflow-hidden bg-muted ${index === 0 ? "sm:col-span-2 lg:col-span-2" : ""}`}
               >
-                <img
+                <SiteImage
+                  slot={photo.slot}
                   src={photo.image}
                   alt={photo.alt}
                   width={index === 0 ? 1600 : 900}

@@ -4,6 +4,7 @@ import { Award, Handshake, Leaf } from "lucide-react";
 import patrice from "@/assets/equipe-patrice-joab.svg";
 import danzel from "@/assets/equipe-danzel-merciris.svg";
 import helene from "@/assets/equipe-helene-bouchaut.svg";
+import { SiteImage } from "@/components/site-image";
 import { CtaBand, RealisationsExemples, SectionHeading } from "@/components/site-sections";
 
 export const Route = createFileRoute("/qui-sommes-nous")({
@@ -62,6 +63,7 @@ const equipe = [
   {
     nom: "Danzel MERCIRIS",
     role: "Président",
+    slot: "equipe-danzel-merciris",
     photo: danzel,
     texte:
       "Fondateur de WAG Construction, il définit la stratégie de l'entreprise et reste l'interlocuteur privilégié des maîtres d'ouvrage.",
@@ -69,6 +71,7 @@ const equipe = [
   {
     nom: "Patrice JOAB",
     role: "Directeur technique",
+    slot: "equipe-patrice-joab",
     photo: patrice,
     texte:
       "Ingénieur travaux fort de plus de 25 ans d'expérience, il pilote les études techniques et garantit la qualité d'exécution des ouvrages.",
@@ -76,6 +79,7 @@ const equipe = [
   {
     nom: "Hélène BOUCHAUT",
     role: "Assistante de direction",
+    slot: "equipe-helene-bouchaut",
     photo: helene,
     texte:
       "Elle assure la gestion administrative, RH et financière, ainsi que la préparation des devis et des réponses aux appels d'offres.",
@@ -196,13 +200,14 @@ function QuiSommesNous() {
         <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {equipe.map((m) => (
             <li key={m.nom} className="border border-border bg-card p-6 text-center">
-              <img
+              <SiteImage
+                slot={m.slot}
                 src={m.photo}
                 alt={m.role === "Président" ? `Portrait de ${m.nom}` : `Portrait — ${m.role}`}
                 width={200}
                 height={200}
                 loading="lazy"
-                className="mx-auto size-32"
+                className="mx-auto size-32 object-cover"
               />
               {m.role === "Président" ? (
                 <h3 className="mt-5 text-lg text-card-foreground">{m.nom}</h3>

@@ -14,8 +14,10 @@ import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as EntreprisesRouteImport } from './routes/entreprises'
 import { Route as MentionsLegalesRouteImport } from './routes/mentions-legales'
+import { Route as ModifierPhotosRouteImport } from './routes/modifier-photos'
 import { Route as ParticuliersRouteImport } from './routes/particuliers'
 import { Route as QuiSommesNousRouteImport } from './routes/qui-sommes-nous'
+import { Route as PhotosSiteFichierRouteImport } from './routes/photos-site.$fichier'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -42,6 +44,11 @@ const MentionsLegalesRoute = MentionsLegalesRouteImport.update({
   path: '/mentions-legales',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ModifierPhotosRoute = ModifierPhotosRouteImport.update({
+  id: '/modifier-photos',
+  path: '/modifier-photos',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ParticuliersRoute = ParticuliersRouteImport.update({
   id: '/particuliers',
   path: '/particuliers',
@@ -52,6 +59,11 @@ const QuiSommesNousRoute = QuiSommesNousRouteImport.update({
   path: '/qui-sommes-nous',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PhotosSiteFichierRoute = PhotosSiteFichierRouteImport.update({
+  id: '/photos-site/$fichier',
+  path: '/photos-site/$fichier',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -59,8 +71,10 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/entreprises': typeof EntreprisesRoute
   '/mentions-legales': typeof MentionsLegalesRoute
+  '/modifier-photos': typeof ModifierPhotosRoute
   '/particuliers': typeof ParticuliersRoute
   '/qui-sommes-nous': typeof QuiSommesNousRoute
+  '/photos-site/$fichier': typeof PhotosSiteFichierRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -68,8 +82,10 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/entreprises': typeof EntreprisesRoute
   '/mentions-legales': typeof MentionsLegalesRoute
+  '/modifier-photos': typeof ModifierPhotosRoute
   '/particuliers': typeof ParticuliersRoute
   '/qui-sommes-nous': typeof QuiSommesNousRoute
+  '/photos-site/$fichier': typeof PhotosSiteFichierRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -78,8 +94,10 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/entreprises': typeof EntreprisesRoute
   '/mentions-legales': typeof MentionsLegalesRoute
+  '/modifier-photos': typeof ModifierPhotosRoute
   '/particuliers': typeof ParticuliersRoute
   '/qui-sommes-nous': typeof QuiSommesNousRoute
+  '/photos-site/$fichier': typeof PhotosSiteFichierRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -89,8 +107,10 @@ export interface FileRouteTypes {
     | '/contact'
     | '/entreprises'
     | '/mentions-legales'
+    | '/modifier-photos'
     | '/particuliers'
     | '/qui-sommes-nous'
+    | '/photos-site/$fichier'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -98,8 +118,10 @@ export interface FileRouteTypes {
     | '/contact'
     | '/entreprises'
     | '/mentions-legales'
+    | '/modifier-photos'
     | '/particuliers'
     | '/qui-sommes-nous'
+    | '/photos-site/$fichier'
   id:
     | '__root__'
     | '/'
@@ -107,8 +129,10 @@ export interface FileRouteTypes {
     | '/contact'
     | '/entreprises'
     | '/mentions-legales'
+    | '/modifier-photos'
     | '/particuliers'
     | '/qui-sommes-nous'
+    | '/photos-site/$fichier'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -117,8 +141,10 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   EntreprisesRoute: typeof EntreprisesRoute
   MentionsLegalesRoute: typeof MentionsLegalesRoute
+  ModifierPhotosRoute: typeof ModifierPhotosRoute
   ParticuliersRoute: typeof ParticuliersRoute
   QuiSommesNousRoute: typeof QuiSommesNousRoute
+  PhotosSiteFichierRoute: typeof PhotosSiteFichierRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -158,6 +184,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MentionsLegalesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/modifier-photos': {
+      id: '/modifier-photos'
+      path: '/modifier-photos'
+      fullPath: '/modifier-photos'
+      preLoaderRoute: typeof ModifierPhotosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/particuliers': {
       id: '/particuliers'
       path: '/particuliers'
@@ -172,6 +205,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof QuiSommesNousRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/photos-site/$fichier': {
+      id: '/photos-site/$fichier'
+      path: '/photos-site/$fichier'
+      fullPath: '/photos-site/$fichier'
+      preLoaderRoute: typeof PhotosSiteFichierRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -181,8 +221,10 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   EntreprisesRoute: EntreprisesRoute,
   MentionsLegalesRoute: MentionsLegalesRoute,
+  ModifierPhotosRoute: ModifierPhotosRoute,
   ParticuliersRoute: ParticuliersRoute,
   QuiSommesNousRoute: QuiSommesNousRoute,
+  PhotosSiteFichierRoute: PhotosSiteFichierRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
